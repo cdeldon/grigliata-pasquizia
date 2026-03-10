@@ -53,7 +53,8 @@
         .overlay-ui {
             position: absolute; top: 50%; left: 50%;
             transform: translate(-50%, -50%);
-            background: #fff; border: var(--thick-border);
+            background: #fff;
+            border: var(--thick-border);
             padding: 30px; border-radius: 20px;
             text-align: center; z-index: 10;
             box-shadow: 8px 8px 0px #000;
@@ -98,12 +99,29 @@
             animation: greetingFadeOut 0.6s ease-in forwards;
         }
 
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .overlay-ui {
+                width: 80%;
+                max-width: 80%;
+                padding: 40px 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .overlay-ui {
+                width: 80%;
+                max-width: 80%;
+                padding: 20px;
+            }
+        }
+
     </style>
 </head>
 <body>
 
     <div id="view-login" class="view active">
-        <div class="overlay-ui" style="background: var(--bubbles-blue);" da parte nostra>
+        <div class="overlay-ui" style="background: var(--bubbles-blue);">
             <h2>Grigliata Pasquizia 🍖</h2>
             <p style="font-size: 0.9rem; margin: 15px 0;">Vediamo se sei sulla lista degli invitati...</p>
             <input type="text" id="name-input" placeholder="Il tuo nome">
