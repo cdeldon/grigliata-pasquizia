@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -103,18 +103,25 @@
 <body>
 
     <div id="view-login" class="view active">
-        <div class="overlay-ui" style="background: var(--bubbles-blue);">
-            <h2>Grigliata Pasquizia</h2>
-            <p>Vediamo se sei sulla lista degli invitati...</p>
+        <div class="overlay-ui" style="background: var(--bubbles-blue);" da parte nostra>
+            <h2>Grigliata Pasquizia 🍖</h2>
+            <p style="font-size: 0.9rem; margin: 15px 0;">Vediamo se sei sulla lista degli invitati...</p>
             <input type="text" id="name-input" placeholder="Il tuo nome">
             <button onclick="checkName()">Invia</button>
         </div>
     </div>
 
     <div id="view-success" class="view">
-        <div class="overlay-ui" style="background: var(--buttercup-green); top: 20%;">
+        <div class="overlay-ui" style="background: var(--buttercup-green); max-width: 500px;">
             <h1 id="greeting-text">Welcome!</h1>
-            <p>Preparati per una grigliata spaziale!</p>
+            <div style="margin: 20px 0; border-top: 3px solid #000; border-bottom: 3px solid #000; padding: 15px; text-align: left;">
+                <p style="margin: 8px 0;"><strong>📅 Quando:</strong> Lunedì, 5 Aprile</p>
+                <p style="margin: 8px 0;"><strong>🕐 Orario:</strong> 11:30</p>
+                <p style="margin: 8px 0;"><strong>📍 Dove:</strong> Da noi a casa! 🏠</p>
+            </div>
+            <p style="font-size: 0.95rem; font-style: italic; margin: 15px 0;">
+                Psst... Questo è solo un modello di sito! 😅 Purtroppo non abbiamo le competenze tech per tracciare chi verrà, quindi facci comunque sapere su <strong>WhatsApp</strong> se ci sarai o meno. Lo sappiamo, molto "Web 2.0"! 🤣
+            </p>
         </div>
     </div>
 
