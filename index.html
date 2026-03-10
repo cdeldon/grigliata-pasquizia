@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grigliata pasquizia</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap');
+
+        :root {
+            --blossom-pink: #FF69B4;
+            --bubbles-blue: #65bde6;
+            --buttercup-green: #81C784;
+            --thick-border: 6px solid #000;
+        }
+
+        body, html {
+            margin: 0; padding: 0; height: 100%;
+            font-family: 'Fredoka One', cursive;
+            background-color: #f4f4f4;
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden;
+            background-image: url('image.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('image.png');
+            background-size: cover;
+            background-position: center;
+            filter: blur(8px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .view {
+            display: none;
+            width: 100vw; height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+        .view.active { display: block; }
+
+        /* UI Overlays */
+        .overlay-ui {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: #fff; border: var(--thick-border);
+            padding: 30px; border-radius: 20px;
+            text-align: center; z-index: 10;
+            box-shadow: 8px 8px 0px #000;
+            transition: all 0.5s ease-out;
+        }
+
+        input {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.2rem; padding: 10px;
+            border: var(--thick-border); border-radius: 10px;
+            margin-bottom: 15px; width: 80%;
+        }
+
+        button {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.2rem; padding: 10px 20px;
+            background-color: var(--blossom-pink); color: #fff;
+            border: var(--thick-border); border-radius: 10px;
+            cursor: pointer; text-transform: uppercase;
+            box-shadow: 4px 4px 0px #000;
+            transition: transform 0.1s;
+        }
+        button:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #000; }
+
+        /* Greeting animations */
+        @keyframes greetingFadeOut {
+            0% { opacity: 1; transform: scale(1) rotate(0deg); }
+            100% { opacity: 0; transform: scale(0.8) rotate(-5deg); }
+        }
+        
+        @keyframes greetingFadeIn {
+            0% { opacity: 0; transform: scale(0.8) rotate(5deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        #greeting-text {
+            animation: greetingFadeIn 0.6s ease-out;
+            display: inline-block;
+        }
+
+        #greeting-text.fade-out {
+            animation: greetingFadeOut 0.6s ease-in forwards;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="view-login" class="view active">
+        <div class="overlay-ui" style="background: var(--bubbles-blue);">
+            <h2>Grigliata Pasquizia</h2>
+            <p>Vediamo se sei sulla lista degli invitati...</p>
+            <input type="text" id="name-input" placeholder="Il tuo nome">
+            <button onclick="checkName()">Invia</button>
+        </div>
+    </div>
+
+    <div id="view-success" class="view">
+        <div class="overlay-ui" style="background: var(--buttercup-green); top: 20%;">
+            <h1 id="greeting-text">Welcome!</h1>
+            <p>Preparati per una grigliata spaziale!</p>
+        </div>
+    </div>
+
+    <div id="view-error" class="view">
+        <div class="overlay-ui" style="background: #CFD8DC;">
+            <h2>Oh no...</h2>
+            <p>Sembra che tu non sia sulla lista degli invitati...</p>
+            <button onclick="resetView()">Prova ancora, o cerca amici migliori</button>
+        </div>
+    </div>
+
+    <script>
+        const guestMap = {
+            'carlo': {'name': 'Carlo', 'suffix': 'o'},
+            'giada': {'name': 'Giada', 'suffix': 'a'},
+            'alessia': {'name': 'Alessia', 'suffix': 'a'},
+            'tom': {'name': 'Tom', 'suffix': 'o'},
+            'tommaso': {'name': 'Tommaso', 'suffix': 'o'},
+            'palo': {'name': 'Palo', 'suffix': 'a'},
+            'paloma': {'name': 'Paloma', 'suffix': 'a'},
+            'michele': {'name': 'Michele', 'suffix': 'o'},
+            'laura': {'name': 'Laura', 'suffix': 'a'},
+            'mariangela': {'name': 'Mariangela', 'suffix': 'a'},
+            'paolo': {'name': 'Paolo', 'suffix': 'o'},
+            'julian': {'name': 'Julian', 'suffix': 'o'},
+            'nicoletta': {'name': 'Nicoletta', 'suffix': 'a'},
+            'nico': {'name': 'Nico', 'suffix': 'a'},
+            'etienne': {'name': 'Etienne', 'suffix': 'o'}
+        };
+
+        const greetings = [
+            "🚀 Pront{suffix} per una grigliata spaziale, {name}? 🎉",
+            "🍺 Prendi qualcosa da bere, {name}, la griglia è calda! 🔥",
+            "👋 Benvenut{suffix}, {name}! 🎊",
+            "🎬 {name} è arrivat{suffix}! Che la grigliata abbia inizio. 🍖",
+            "🍔 Ciao {name}! Preparati a gustare del buon cibo e ottima compagnia! 👫",
+            "☀️ Ehi {name}, sei pront{suffix} per una giornata di sole, cibo e risate? 😄"
+        ];
+
+        function switchView(viewId) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+        }
+
+        let greetingInterval = null;
+        let currentGreetingIndex = 0;
+        let validGuest = null;
+
+        function generateGreeting(index, guest) {
+            return greetings[index]
+                .replace('{name}', guest.name)
+                .replace('{suffix}', guest.suffix);
+        }
+
+        function updateGreeting() {
+            const greetingText = document.getElementById('greeting-text');
+            
+            // Fade out current greeting
+            greetingText.classList.add('fade-out');
+            
+            setTimeout(() => {
+                currentGreetingIndex = (currentGreetingIndex + 1) % greetings.length;
+                const newGreeting = generateGreeting(currentGreetingIndex, validGuest);
+                greetingText.innerText = newGreeting;
+                greetingText.classList.remove('fade-out');
+            }, 300);
+        }
+
+        function startGreetingCycle() {
+            // Show first greeting immediately
+            const firstGreeting = generateGreeting(0, validGuest);
+            document.getElementById('greeting-text').innerText = firstGreeting;
+            currentGreetingIndex = 0;
+
+            // Update greeting every 3.5 seconds
+            if (greetingInterval) clearInterval(greetingInterval);
+            greetingInterval = setInterval(updateGreeting, 3500);
+        }
+
+        function stopGreetingCycle() {
+            if (greetingInterval) {
+                clearInterval(greetingInterval);
+                greetingInterval = null;
+            }
+        }
+
+        function checkName() {
+            const input = document.getElementById('name-input').value.trim().toLowerCase();
+            validGuest = guestMap[input];
+
+            if (validGuest) {
+                switchView('view-success');
+                startGreetingCycle();
+            } else {
+                switchView('view-error');
+            }
+        }
+
+        function resetView() {
+            document.getElementById('name-input').value = '';
+            stopGreetingCycle();
+            currentGreetingIndex = 0;
+            validGuest = null;
+            switchView('view-login');
+        }
+
+        // Allow pressing Enter to submit
+        document.getElementById('name-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') checkName();
+        });
+    </script>
+</body>
+</html>
